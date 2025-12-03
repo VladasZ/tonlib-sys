@@ -25,10 +25,11 @@ fn main() {
 fn build_monorepo() {
     #[cfg(feature = "no_avx512")]
     disable_avx512_for_rustc();
+
     env::set_var("TON_MONOREPO_REVISION", TON_MONOREPO_REVISION);
     println!("cargo:rerun-if-env-changed=TON_MONOREPO_REVISION");
     println!("cargo:rerun-if-changed=build.rs");
-    checkout_repo();
+    // checkout_repo();
     patch_cmake();
 
     #[cfg(target_os = "macos")]
@@ -142,7 +143,7 @@ fn run_build(target: &str) -> String {
     dst.build().display().to_string()
 }
 
-fn checkout_repo() {
+fn _checkout_repo() {
     // cleanup tonlib after previous build
     if Path::new(TON_MONOREPO_DIR).exists() {
         let _ = fs::remove_dir_all(TON_MONOREPO_DIR);

@@ -1,6 +1,7 @@
 # Build
 /target
 ton/
+ton
 /Cargo.lock
 /.cargo
 /release.sh

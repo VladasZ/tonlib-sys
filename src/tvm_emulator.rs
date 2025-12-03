@@ -173,6 +173,8 @@ extern "C" {
      * @param tvm_emulator Pointer to TVM emulator object
      */
     pub fn tvm_emulator_destroy(tvm_emulator: *mut std::os::raw::c_void);
+
+    pub fn string_destroy(str: *const ::std::os::raw::c_char);
 }
 
 #[cfg(test)]
