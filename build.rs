@@ -5,7 +5,7 @@ use std::process::Command;
 use std::thread::available_parallelism;
 use std::{env, fs};
 
-const TON_MONOREPO_URL: &str = "https://github.com/ton-blockchain/ton";
+const _TON_MONOREPO_URL: &str = "https://github.com/ton-blockchain/ton";
 const TON_MONOREPO_REVISION: &str = "v2025.11";
 const TON_MONOREPO_DIR: &str = "./ton";
 
@@ -158,7 +158,7 @@ fn _checkout_repo() {
             "1",                    // get only the latest commit
             "--recurse-submodules", // clone submodules as well
             "--shallow-submodules", // get only the latest commit of submodules
-            TON_MONOREPO_URL,
+            _TON_MONOREPO_URL,
             TON_MONOREPO_DIR,
         ])
         .status()
@@ -171,7 +171,7 @@ fn _checkout_repo() {
                 "clone",
                 "--recurse-submodules", // clone submodules as well
                 "--shallow-submodules", // get only the latest commit of submodules
-                TON_MONOREPO_URL,
+                _TON_MONOREPO_URL,
                 TON_MONOREPO_DIR,
             ])
             .status()
